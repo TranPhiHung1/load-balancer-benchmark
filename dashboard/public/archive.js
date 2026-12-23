@@ -58,9 +58,13 @@
         `<p class="muted">RUN-ID · ${esc(rows[0].run_id)}</p>`)}
       <p>${lang('Toàn bộ 4 mức tải','All four loads')} · ${all.length} ${lang('lượt','runs')} · ${num(sum(all,'requests'))} request · ${num(sum(all,'non200'))} ${errors} · OK / WARN / FAILED · ${statuses(all)}</p>`;
   }
-  function integrity({comparison,summary,controls,run}) {
+  function integrityCards({comparison,summary},requestLabel='Request') {
     const n=sum(comparison,'redis_count');
     const valid=sum(comparison,'read_valid');
+    return cards([[lang('Bản ghi','Records'),num(n)],[requestLabel,num(sum(summary,'requests'))],
+      [lang('Toàn vẹn','Integrity'),num(100*valid/n,3)+'%'],[lang('Đọc chéo qua LB','Cross-reads via LB'),num(sum(comparison,'read_cross'))]]);
+  }
+  function integrity({comparison,summary,controls,run}) {
     const distribution=comparison.map(r=>[label(r.lb),...['write','read'].flatMap(p=>{
       const a=r[p+'_b1'],b=r[p+'_b2'];
       return [a+' / '+b,num(a*100/(a+b),1)+'% / '+num(b*100/(a+b),1)+'%'];
@@ -75,8 +79,7 @@
       return [store==='local'?lang('Bộ nhớ riêng','Local memory'):lang('Redis dùng chung','Shared Redis'),
         ...['backend-1','backend-2'].map(b=>[...new Set(samples.filter(t=>t.phase===b).map(t=>'HTTP '+t.status))].join(', '))];
     });
-    return cards([[lang('Bản ghi','Records'),num(n)],['Request',num(sum(summary,'requests'))],
-      [lang('Toàn vẹn','Integrity'),num(100*valid/n,3)+'%'],[lang('Đọc chéo qua LB','Cross-reads via LB'),num(sum(comparison,'read_cross'))]])+
+    return integrityCards({comparison,summary})+
       `<div class="ar-flow"><b>Ubuntu<small>10 workers</small></b>→<b>Load Balancer<small>WRR 3:1</small></b>→
         <div><b>Backend 1 · 75%</b><b>Backend 2 · 25%</b></div>→<b>Redis<small>${lang('Dùng chung','Shared')}</small></b></div>
       <h2>${lang('Phân phối request · kỳ vọng 75% / 25%','Request distribution · target 75% / 25%')}</h2>
@@ -93,14 +96,35 @@
 
   let data, pending;
   async function render() {
-    if (location.hash.split('?')[0]!=='#/archive') return;
+    const route=location.hash.split('?')[0];
+    const demo=route==='#/demo' && $('demo-algorithm').value==='weighted-round-robin';
+    const proof=$('wrr-proof');
+    proof.hidden=$('redis-store').hidden=!demo;
+    if (!demo && route!=='#/archive') return;
+    const target=demo ? $('wrr-metrics') : root;
+    if (demo) {
+      $('redis-store').querySelector('small').textContent=lang('Kho dùng chung · Sơ đồ kiến trúc','Shared store · Architecture diagram');
+      proof.querySelector('h3').textContent=lang('Kiểm chứng toàn vẹn dữ liệu','Data integrity verification');
+      proof.querySelector('strong').textContent=lang('Kết quả WRR đã lưu','Saved WRR results');
+      proof.querySelector('p').textContent=lang(
+        'WRR phân phối số lượng request, không chia nhỏ payload. Redis dùng chung giúp cả hai backend truy xuất cùng một dữ liệu. Demo HTTP trực tiếp chỉ hiển thị luồng đến backend.',
+        'WRR distributes requests without splitting payloads. Shared Redis gives both backends access to the same data. The live HTTP demo only shows traffic up to the backends.');
+      proof.querySelector('a').textContent=lang('Xem chi tiết kiểm chứng toàn vẹn dữ liệu','View data integrity verification details');
+    }
     if (!data) {
+      target.textContent=lang('Đang đọc dữ liệu…','Loading…');
       if (pending) return;
-      root.textContent=lang('Đang đọc dữ liệu…','Loading…');
       try { pending=api('/api/archive'); data=await pending; }
-      catch { root.textContent=lang('Không đọc được kết quả đã lưu. Hãy kiểm tra thư mục minh chứng và tải lại trang.','Cannot read saved results. Check the evidence folders and reload.'); return; }
+      catch { (proof.hidden ? root : $('wrr-metrics')).textContent=lang('Không đọc được kết quả đã lưu. Hãy kiểm tra thư mục minh chứng và tải lại trang.','Cannot read saved results. Check the evidence folders and reload.'); return; }
       finally { pending=null; }
       return render();
+    }
+    if (demo) {
+      const errors=['missing','duplicates','bad_payload','bad_checksum'].map(k=>num(sum(data.wrr.summary,k)));
+      target.innerHTML=integrityCards(data.wrr,lang('Request ghi/đọc','Write/read requests'))+'<p>'+lang(
+        `Thiếu bản ghi: ${errors[0]} · Trùng bản ghi: ${errors[1]} · Sai payload: ${errors[2]} · Sai SHA-256: ${errors[3]}`,
+        `Missing records: ${errors[0]} · Duplicates: ${errors[1]} · Payload mismatches: ${errors[2]} · SHA-256 mismatches: ${errors[3]}`)+'</p>';
+      return;
     }
     const params=new URLSearchParams(location.hash.split('?')[1]);
     const view=Object.hasOwn(views,params.get('view'))?params.get('view'):'multi';
@@ -113,6 +137,7 @@
       <strong>${lang('Dữ liệu đã lưu','Saved results')} · ${view==='single'?'20':'23'}/12/2026</strong></div>
       ${view==='wrr'?integrity(data.wrr):`<div class="ar-loads">${loads.map(v=>`<a href="${link(view,v)}" ${active(v===vus)}>${v} VUs</a>`).join('')}</div>${benchmark(data[view],view==='multi',vus)}`}`;
   }
+  $('demo-algorithm').addEventListener('change',render);
   window.addEventListener('hashchange',render);
   onLanguage(render);
   render();

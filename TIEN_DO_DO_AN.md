@@ -10,7 +10,7 @@
 | Envoy chẩn đoán 20/12 | 3 lượt riêng, 10 phản hồi 503 cờ UC. Chưa xác định nguyên nhân gốc |
 | REST Multi 23/12 | A 18, B 9, C 9. Tổng 26 OK / 4 WARN / 6 FAILED, 4.750.580 request, 14 HTTP 503 trên Envoy |
 | WRR 3:1 | Cụm Redis riêng, 3.000 ID, 12.000 request, 100% toàn vẹn, 1.038 lượt đọc chéo qua LB. Đối chứng lưu riêng trả 404 ở backend kia |
-| Dashboard | Trang Kết quả phân biệt dữ liệu đã lưu và trạng thái trực tiếp. 66/66 test, 10 ảnh Edge |
+| Dashboard | Trang Kết quả phân biệt dữ liệu đã lưu và trạng thái trực tiếp. 66/66 kiểm thử đạt, 10 ảnh Edge và 2 ảnh Chrome |
 | Rà soát triển khai | Bản sao dự kiến công khai đã kiểm tra Compose, npm ci của tools, sinh chứng chỉ và build 4 image backend dưới tên riêng. Không chạy lại tải hoặc triển khai thay thế dịch vụ đang chạy |
 
 ## Tài liệu để bàn giao
@@ -19,6 +19,11 @@
 - [Bảng và RUN-ID từng phiên](benchmark/results/multi-client/tong-hop-20261223T090952Z-589e9e8e6b2142649dd623f332e5eeb6/TONG_HOP.md) · [WRR](benchmark/WRR_DATA_INTEGRITY.md) · [Mạng](docs/network-baseline-20261220.csv).
 - [Triển khai từ máy mới](README.md) · [Ảnh, danh sách bảng và trình tự demo](docs/dashboard-23-12/README.md).
 - Bản phát hành dự kiến sử dụng các bảng đã đối chiếu, giữ log và metadata trong kho riêng. Khi chuyển máy cần giữ đúng đường dẫn của 5 tệp Dashboard đọc. Không phục hồi volume Redis từ bảng JSON tổng hợp.
+
+## Chốt Demo WRR ngày 23/12/2026
+
+- [Ảnh dùng cho Word](docs/dashboard-23-12/11-wrr-demo-vi.png) ghi nhận 20 request HTTP qua Nginx, Backend 1 nhận 15 và Backend 2 nhận 5. Redis chỉ xuất hiện trong sơ đồ WRR.
+- Đã kiểm tra nút mở WRR Data Integrity, chế độ sáng/tối và tiếng Việt/Anh. Phần toàn vẹn lấy từ kết quả đã lưu. Không chạy lại benchmark.
 
 ## Việc còn lại
 

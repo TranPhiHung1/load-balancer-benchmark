@@ -141,7 +141,21 @@
 </div>
 <p class="muted">Tốc độ trình diễn chỉ điều chỉnh khoảng nghỉ giữa các yêu cầu. Độ trễ HTTP được đo riêng.</p>
 <div class="actions demo-actions"><button id="send-10" class="primary">Gửi 10 yêu cầu</button><button id="send-20">Gửi 20 yêu cầu</button><button id="send-100" hidden>Gửi 100 yêu cầu</button><button id="reset-demo">Đặt lại kết quả</button></div>
-</div><h3>Kết quả phân phối</h3><div class="flow" aria-label="Sơ đồ máy khách qua Load Balancer đến hai backend"><div class="flow-node" id="flow-client">Máy khách<small>Dashboard / HTTP</small></div><div class="flow-line" id="line-client">→</div><div class="flow-node" id="flow-lb">Nginx<small>Round Robin</small></div><div class="flow-branches"><div class="branch"><span class="flow-line" id="line-backend-1">→</span><div class="flow-node" id="flow-backend-1">Backend 1<small id="count-backend-1">0 yêu cầu · 0%</small></div></div><div class="branch"><span class="flow-line" id="line-backend-2">→</span><div class="flow-node" id="flow-backend-2">Backend 2<small id="count-backend-2">0 yêu cầu · 0%</small></div></div></div></div>
+</div><h3>Kết quả phân phối</h3><div class="flow" aria-label="Sơ đồ máy khách qua Load Balancer đến hai backend"><div class="flow-node" id="flow-client">Máy khách<small>Dashboard / HTTP</small></div><div class="flow-line" id="line-client">→</div><div class="flow-node" id="flow-lb">Nginx<small>Round Robin</small></div><div class="flow-branches"><div class="branch"><span class="flow-line" id="line-backend-1">→</span><div class="flow-node" id="flow-backend-1">Backend 1<small id="count-backend-1">0 yêu cầu · 0%</small></div></div><div class="branch"><span class="flow-line" id="line-backend-2">→</span><div class="flow-node" id="flow-backend-2">Backend 2<small id="count-backend-2">0 yêu cầu · 0%</small></div></div>
+<span class="redis-link" aria-hidden="true">↔</span>
+<span class="redis-link" aria-hidden="true">↔</span>
+<div id="redis-store" class="flow-node" hidden>
+  <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+    <ellipse cx="16" cy="7" rx="12" ry="4"/><path d="M4 7v18a12 4 0 0 0 24 0V7M4 16a12 4 0 0 0 24 0"/>
+  </svg>
+  Redis<small></small>
+</div></div></div>
+<section id="wrr-proof" hidden>
+  <div class="proof-heading"><h3></h3><strong></strong></div>
+  <p></p>
+  <div id="wrr-metrics"></div>
+  <a class="site-button" href="#/archive?view=wrr"></a>
+</section>
 <div class="demo-progress"><strong id="demo-state">Sẵn sàng kiểm thử</strong><span id="demo-sent">Số yêu cầu đã gửi: 0/0</span><span id="demo-progress-text">Số yêu cầu đã xử lý: 0/0</span><progress id="demo-progress" value="0" max="10" aria-label="Tiến trình xử lý yêu cầu"></progress></div>
 <div id="wrr-expected" hidden>
   <p class="counts">Kỳ vọng · Backend 1: 75% · Backend 2: 25%</p>

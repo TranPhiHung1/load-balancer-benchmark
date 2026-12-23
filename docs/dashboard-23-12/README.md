@@ -58,6 +58,10 @@ foreach ($lb in 'nginx','haproxy','envoy') {
 | [04-resources.png](04-resources.png) | Phụ lục. CPU và RAM của máy, VM, k6 và container ở 200 VUs |
 | [05-runs.png](05-runs.png) | Phụ lục. Cả 9 lượt giai đoạn C, gồm WARN và FAILED |
 | [10-flow.png](10-flow.png) | Sơ đồ 1. Ubuntu → WRR 3:1 → hai backend Node.js → Redis chung |
+| [11-wrr-demo-vi.png](11-wrr-demo-vi.png) | Demo Nginx WRR, 15/20 và 5/20 request, giao diện tối |
+| [12-wrr-demo-en.png](12-wrr-demo-en.png) | Sơ đồ Redis và kết quả lưu trước khi gửi request, giao diện sáng |
+
+Khi trình bày hình 11, chỉ vào hai bộ đếm để giải thích tỷ lệ 3:1. Mỗi request mang trọn payload. Hai mũi tên tĩnh mô tả cách hai backend dùng chung Redis. Nhấn **Xem chi tiết kiểm chứng toàn vẹn dữ liệu** để mở kết quả đã lưu của 12.000 request ghi/đọc.
 | [07-wrr.png](07-wrr.png) | Hình 4. Tỷ lệ ghi và đọc quan sát trên Nginx, HAProxy, Envoy |
 | [08-integrity.png](08-integrity.png) | Hình 5. Đối chiếu 3.000 ID, nội dung và SHA-256 |
 | [09-control.png](09-control.png) | Hình 6. Đọc tại backend thứ hai khi lưu riêng và khi dùng Redis |
