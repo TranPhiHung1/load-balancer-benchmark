@@ -1,0 +1,15 @@
+﻿stage,run_id,id,client,timestamp,status,error_code,duration_ms,body
+A,20261223T083705Z-18288d13a24a4d7c80add1b2ef30d499,018-envoy-50vu-r3,windows,2026-12-23T08:53:38.083Z,503,1503,14.664,upstream connect error or disconnect/reset before headers. reset reason: connection termination
+A,20261223T083705Z-18288d13a24a4d7c80add1b2ef30d499,018-envoy-50vu-r3,ubuntu,2026-12-23T08:53:38.485Z,503,1503,7.639443,upstream connect error or disconnect/reset before headers. reset reason: connection termination
+B,20261223T085747Z-3ad4659e63d646cca72c3e78971c4d63,006-envoy-100vu-r2,windows,2026-12-23T09:02:55.991Z,503,1503,5.4187,upstream connect error or disconnect/reset before headers. reset reason: connection termination
+B,20261223T085747Z-3ad4659e63d646cca72c3e78971c4d63,006-envoy-100vu-r2,windows,2026-12-23T09:02:56.024Z,503,1503,18.4037,upstream connect error or disconnect/reset before headers. reset reason: connection termination
+B,20261223T085747Z-3ad4659e63d646cca72c3e78971c4d63,008-envoy-100vu-r3,windows,2026-12-23T09:05:12.364Z,503,1503,1.7917,upstream connect error or disconnect/reset before headers. reset reason: connection termination
+B,20261223T085747Z-3ad4659e63d646cca72c3e78971c4d63,008-envoy-100vu-r3,ubuntu,2026-12-23T09:05:12.354Z,503,1503,3.915164,upstream connect error or disconnect/reset before headers. reset reason: connection termination
+C,20261223T090952Z-589e9e8e6b2142649dd623f332e5eeb6,003-envoy-200vu-r1,ubuntu,2026-12-23T09:12:09.491Z,503,1503,47.744802,upstream connect error or disconnect/reset before headers. reset reason: connection termination
+C,20261223T090952Z-589e9e8e6b2142649dd623f332e5eeb6,003-envoy-200vu-r1,ubuntu,2026-12-23T09:12:09.492Z,503,1503,20.698087,upstream connect error or disconnect/reset before headers. reset reason: connection termination
+C,20261223T090952Z-589e9e8e6b2142649dd623f332e5eeb6,005-envoy-200vu-r2,windows,2026-12-23T09:14:03.770Z,503,1503,45.1632,upstream connect error or disconnect/reset before headers. reset reason: connection termination
+C,20261223T090952Z-589e9e8e6b2142649dd623f332e5eeb6,005-envoy-200vu-r2,ubuntu,2026-12-23T09:14:03.455Z,503,1503,18.275907,upstream connect error or disconnect/reset before headers. reset reason: connection termination
+C,20261223T090952Z-589e9e8e6b2142649dd623f332e5eeb6,005-envoy-200vu-r2,ubuntu,2026-12-23T09:14:03.760Z,503,1503,32.587955,upstream connect error or disconnect/reset before headers. reset reason: connection termination
+C,20261223T090952Z-589e9e8e6b2142649dd623f332e5eeb6,005-envoy-200vu-r2,ubuntu,2026-12-23T09:14:03.760Z,503,1503,2.880012,upstream connect error or disconnect/reset before headers. reset reason: connection termination
+C,20261223T090952Z-589e9e8e6b2142649dd623f332e5eeb6,007-envoy-200vu-r3,windows,2026-12-23T09:15:57.646Z,503,1503,26.7081,upstream connect error or disconnect/reset before headers. reset reason: connection termination
+C,20261223T090952Z-589e9e8e6b2142649dd623f332e5eeb6,007-envoy-200vu-r3,ubuntu,2026-12-23T09:15:57.637Z,503,1503,40.983077,upstream connect error or disconnect/reset before headers. reset reason: connection termination

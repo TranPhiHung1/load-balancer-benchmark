@@ -1,5 +1,6 @@
 // Vietnamese source messages are stable keys. English uses the same placeholders.
 const englishMessages = Object.freeze({
+  "Kết quả thực nghiệm": "Experiment results",
   "Tổng quan đề tài · LB Lab": "Project overview · LB Lab",
   "LB Lab · Tổng quan đề tài": "LB Lab · Project overview",
   "Điều hướng chính": "Main navigation",

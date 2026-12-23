@@ -1,0 +1,67 @@
+[
+  {
+    "stage": "S",
+    "runs": 36,
+    "OK": 34,
+    "WARN": 0,
+    "FAILED": 2,
+    "requests": 5098785,
+    "http200": 5098783,
+    "non200": 2,
+    "error_pct": 3.9225031061321475e-05,
+    "weighted_avg_ms": 18.88146506702977,
+    "overall_rps": 4717.244410303668
+  },
+  {
+    "stage": "ABC",
+    "runs": 36,
+    "OK": 26,
+    "WARN": 4,
+    "FAILED": 6,
+    "requests": 4750580,
+    "http200": 4750566,
+    "non200": 14,
+    "error_pct": 0.00029470085757949554,
+    "weighted_avg_ms": 20.287041234315755,
+    "overall_rps": 4393.803376203222
+  },
+  {
+    "stage": "A",
+    "runs": 18,
+    "OK": 15,
+    "WARN": 2,
+    "FAILED": 1,
+    "requests": 2307523,
+    "http200": 2307521,
+    "non200": 2,
+    "error_pct": 8.667302557764321e-05,
+    "weighted_avg_ms": 6.848665859411989,
+    "overall_rps": 4270.643441951789
+  },
+  {
+    "stage": "B",
+    "runs": 9,
+    "OK": 7,
+    "WARN": 0,
+    "FAILED": 2,
+    "requests": 1241347,
+    "http200": 1241343,
+    "non200": 4,
+    "error_pct": 0.00032223060916891085,
+    "weighted_avg_ms": 21.571005503259713,
+    "overall_rps": 4592.654665347608
+  },
+  {
+    "stage": "C",
+    "runs": 9,
+    "OK": 4,
+    "WARN": 2,
+    "FAILED": 3,
+    "requests": 1201710,
+    "http200": 1201702,
+    "non200": 8,
+    "error_pct": 0.0006657180184903179,
+    "weighted_avg_ms": 44.76508923829615,
+    "overall_rps": 4441.1025129724585
+  }
+]

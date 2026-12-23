@@ -4,6 +4,7 @@ const shared = require('node:fs').existsSync(path.join(__dirname, 'shared')) ? '
 require(`${shared}/grpc-server`)(require('@grpc/grpc-js'), require('@grpc/proto-loader'), 'backend-1');
 
 const app = express();
+if (process.env.WRR_TOKEN) require('./integrity')(app, express, 'backend-1');
 
 const PORT = Number(process.env.REST_PORT || 3001);
 

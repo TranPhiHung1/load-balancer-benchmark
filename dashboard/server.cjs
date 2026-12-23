@@ -230,6 +230,7 @@ function createServer(options = {}) {
         }));
         return send(200, { components, checkedAt: new Date().toISOString() });
       }
+      if (url.pathname === '/api/archive') return send(200, await require('./archive.cjs').loadArchive());
       if (url.pathname === '/api/results') return send(200, await resultStorage.annotate(await readResults()));
       if (url.pathname === '/api/results/trash') return send(200,await resultStorage.listTrash());
       if (url.pathname === '/api/export.csv') {
@@ -238,7 +239,7 @@ function createServer(options = {}) {
         res.setHeader('Content-Disposition', 'attachment; filename="benchmark.csv"');
         return send(200, csv(batch, workload), 'text/csv; charset=utf-8');
       }
-      const assets = { '/': ['index.html', 'text/html'], '/preferences.js': ['preferences.js', 'text/javascript'], '/i18n.js': ['i18n.js', 'text/javascript'], '/navigation.js': ['navigation.js', 'text/javascript'], '/app.js': ['app.js', 'text/javascript'], '/demo.js': ['demo.js', 'text/javascript'], '/failover.js': ['failover.js', 'text/javascript'], '/benchmark.js': ['benchmark.js', 'text/javascript'], '/results-management.js': ['results-management.js', 'text/javascript'], '/resources.js': ['resources.js', 'text/javascript'], '/style.css': ['style.css', 'text/css'], '/dlu-logo.png': ['dlu-logo.png', 'image/png'] };
+      const assets = { '/archive.js': ['archive.js', 'text/javascript'], '/': ['index.html', 'text/html'], '/preferences.js': ['preferences.js', 'text/javascript'], '/i18n.js': ['i18n.js', 'text/javascript'], '/navigation.js': ['navigation.js', 'text/javascript'], '/app.js': ['app.js', 'text/javascript'], '/demo.js': ['demo.js', 'text/javascript'], '/failover.js': ['failover.js', 'text/javascript'], '/benchmark.js': ['benchmark.js', 'text/javascript'], '/results-management.js': ['results-management.js', 'text/javascript'], '/resources.js': ['resources.js', 'text/javascript'], '/style.css': ['style.css', 'text/css'], '/dlu-logo.png': ['dlu-logo.png', 'image/png'] };
       const asset = assets[url.pathname];
       if (!asset) return send(404, { error: 'Không tìm thấy' });
       return send(200, await fs.readFile(path.join(__dirname, 'public', asset[0])), asset[1].startsWith('text/') ? asset[1] + '; charset=utf-8' : asset[1]);

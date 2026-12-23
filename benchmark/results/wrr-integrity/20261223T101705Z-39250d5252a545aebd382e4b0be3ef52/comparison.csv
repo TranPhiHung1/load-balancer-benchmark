@@ -1,0 +1,4 @@
+﻿lb,redis_count,write_valid,write_cross,write_b1,write_b2,write_b1_pct,write_b1_delta_pp,read_valid,read_cross,read_b1,read_b2,read_b1_pct,read_b1_delta_pp,backend-1_valid,backend-1_cross,backend-2_valid,backend-2_cross
+nginx,1000,1000,0,750,250,75.0,0.0,1000,302,750,250,75.0,0.0,1000,250,1000,750
+haproxy,1000,1000,0,751,249,75.1,0.1,1000,359,750,250,75.0,0.0,1000,249,1000,751
+envoy,1000,1000,0,750,250,75.0,0.0,1000,377,749,251,74.9,-0.1,1000,250,1000,750

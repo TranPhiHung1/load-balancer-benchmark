@@ -1,0 +1,67 @@
+name: wrr-integrity
+x-node: &node
+  environment:
+    WRR_TOKEN: ${WRR_TOKEN:?set WRR_TOKEN}
+  depends_on:
+    redis:
+      condition: service_healthy
+  networks: [front, store]
+services:
+  redis:
+    image: redis:7-alpine
+    command: [redis-server, --appendonly, "yes"]
+    volumes: ["records:/data"]
+    networks: [store]
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 2s
+      timeout: 2s
+      retries: 15
+  backend-1:
+    <<: *node
+    build:
+      context: ./backend
+      dockerfile: integrity/Dockerfile
+      args:
+        BASE: ${BASE1:?set BASE1}
+        SERVICE: backend-1
+    ports: ["${LB_WINDOWS_IP:-127.0.0.1}:13001:3001"]
+  backend-2:
+    <<: *node
+    build:
+      context: ./backend
+      dockerfile: integrity/Dockerfile
+      args:
+        BASE: ${BASE2:?set BASE2}
+        SERVICE: backend-2
+    ports: ["${LB_WINDOWS_IP:-127.0.0.1}:13002:3002"]
+  nginx:
+    image: nginx:latest
+    depends_on: [backend-1, backend-2]
+    networks: [front]
+    ports: ["${LB_WINDOWS_IP:-127.0.0.1}:18080:80"]
+    volumes:
+      - ./certs:/etc/lb-certs:ro
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+  haproxy:
+    image: haproxy:latest
+    depends_on: [backend-1, backend-2]
+    networks: [front]
+    ports: ["${LB_WINDOWS_IP:-127.0.0.1}:18081:80"]
+    volumes:
+      - ./certs:/etc/lb-certs:ro
+      - ./haproxy/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+  envoy:
+    image: envoyproxy/envoy:v1.39-latest
+    depends_on: [backend-1, backend-2]
+    networks: [front]
+    ports: ["${LB_WINDOWS_IP:-127.0.0.1}:18082:80"]
+    volumes:
+      - ./certs:/etc/lb-certs:ro
+      - ./envoy/envoy.yaml:/etc/envoy/envoy.yaml:ro
+networks:
+  front: {}
+  store:
+    internal: true
+volumes:
+  records: {}

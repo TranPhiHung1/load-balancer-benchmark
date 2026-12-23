@@ -1,0 +1,34 @@
+[
+  {
+    "stage": "S",
+    "run_id": "20261220T073342Z-be5f02bb383245d38a4316fa5cb5f4c1",
+    "status": "REVIEW",
+    "rows": 36,
+    "groups_verified": 576,
+    "k6_verified": 36
+  },
+  {
+    "stage": "A",
+    "run_id": "20261223T083705Z-18288d13a24a4d7c80add1b2ef30d499",
+    "status": "REVIEW",
+    "rows": 18,
+    "groups_verified": 690,
+    "k6_verified": 72
+  },
+  {
+    "stage": "B",
+    "run_id": "20261223T085747Z-3ad4659e63d646cca72c3e78971c4d63",
+    "status": "REVIEW",
+    "rows": 9,
+    "groups_verified": 345,
+    "k6_verified": 36
+  },
+  {
+    "stage": "C",
+    "run_id": "20261223T090952Z-589e9e8e6b2142649dd623f332e5eeb6",
+    "status": "REVIEW",
+    "rows": 9,
+    "groups_verified": 345,
+    "k6_verified": 36
+  }
+]

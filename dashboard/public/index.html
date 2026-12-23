@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Đồ án chuyên ngành về triển khai và đánh giá Nginx, HAProxy và Envoy tại Trường Đại học Đà Lạt.">
   <title>Tổng quan đề tài · LB Lab</title>
+  <link rel="icon" href="/dlu-logo.png">
   <script src="/preferences.js"></script>
   <link rel="stylesheet" href="/style.css">
   <script src="/i18n.js" defer></script>
@@ -15,6 +16,7 @@
   <script src="/benchmark.js" defer></script>
   <script src="/results-management.js" defer></script>
   <script src="/resources.js" defer></script>
+  <script src="/archive.js" defer></script>
 </head>
 <body>
 <header class="site-header">
@@ -24,6 +26,7 @@
     <a href="#/theory">Lý thuyết</a>
     <a href="#/demo">Demo hệ thống</a>
     <a href="#/benchmark">Benchmark</a>
+    <a href="#/archive">Kết quả</a>
     <a href="#/team">Nhóm thực hiện</a>
   </nav>
   <div class="site-preferences">
@@ -467,6 +470,11 @@ server backend-2:3002 weight=1 max_fails=3 fail_timeout=5s;</code></pre><p role=
     </div>
   </div>
   <section class="study-section"><h2>Nguồn nội dung</h2><p>Báo cáo Word của nhóm, chương 1–4, đối chiếu với cấu hình proxy, Docker Compose và tài liệu kiểm thử trong repository.</p></section>
+</div>
+
+<div id="page-archive" class="site-page" data-route="#/archive" hidden>
+  <div class="page-heading"><h1 tabindex="-1">Kết quả thực nghiệm</h1></div>
+  <div id="archive-content"></div>
 </div>
 
 <footer class="site-footer"><span>LB Lab · Đồ án chuyên ngành</span><span>Khoa Công nghệ Thông tin · Trường Đại học Đà Lạt</span></footer></main></body></html>

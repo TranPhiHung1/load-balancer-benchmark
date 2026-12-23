@@ -1,0 +1,394 @@
+[
+  {
+    "lb": "envoy",
+    "vus": 200,
+    "metric": "avg_ms",
+    "n": 3,
+    "mean": 38.61279760796441,
+    "sd": 0.6332818730352713
+  },
+  {
+    "lb": "envoy",
+    "vus": 200,
+    "metric": "backend-1_cpu_avg",
+    "n": 3,
+    "mean": 105.15833333333333,
+    "sd": 0.5076136312585178
+  },
+  {
+    "lb": "envoy",
+    "vus": 200,
+    "metric": "backend-1_cpu_max",
+    "n": 3,
+    "mean": 107.44,
+    "sd": 0.30116440692751406
+  },
+  {
+    "lb": "envoy",
+    "vus": 200,
+    "metric": "backend-1_ram_avg",
+    "n": 3,
+    "mean": 76.44500000000001,
+    "sd": 0.04393292661337818
+  },
+  {
+    "lb": "envoy",
+    "vus": 200,
+    "metric": "backend-1_ram_max",
+    "n": 3,
+    "mean": 77.13666666666667,
+    "sd": 0.3295957119462192
+  },
+  {
+    "lb": "envoy",
+    "vus": 200,
+    "metric": "backend-1_samples",
+    "n": 3,
+    "mean": 14,
+    "sd": 0.0
+  },
+  {
+    "lb": "envoy",
+    "vus": 200,
+    "metric": "backend-2_cpu_avg",
+    "n": 3,
+    "mean": 105.78357142857142,
+    "sd": 0.1562245897705566
+  },
+  {
+    "lb": "envoy",
+    "vus": 200,
+    "metric": "backend-2_cpu_max",
+    "n": 3,
+    "mean": 107.98333333333333,
+    "sd": 0.2722743714221668
+  },
+  {
+    "lb": "envoy",
+    "vus": 200,
+    "metric": "backend-2_ram_avg",
+    "n": 3,
+    "mean": 76.67714285714285,
+    "sd": 0.030480840419070423
+  },
+  {
+    "lb": "envoy",
+    "vus": 200,
+    "metric": "backend-2_ram_max",
+    "n": 3,
+    "mean": 77.64333333333333,
+    "sd": 0.27465129406819033
+  },
+  {
+    "lb": "envoy",
+    "vus": 200,
+    "metric": "backend-2_samples",
+    "n": 3,
+    "mean": 14,
+    "sd": 0.0
+  },
+  {
+    "lb": "envoy",
+    "vus": 200,
+    "metric": "client_cpu_avg",
+    "n": 3,
+    "mean": 67.37447918929455,
+    "sd": 0.21955729893592293
+  },
+  {
+    "lb": "envoy",
+    "vus": 200,
+    "metric": "client_cpu_max",
+    "n": 3,
+    "mean": 72.35305086777575,
+    "sd": 1.058533506345871
+  },
+  {
+    "lb": "envoy",
+    "vus": 200,
+    "metric": "client_ram_avg",
+    "n": 3,
+    "mean": 562.8966864224137,
+    "sd": 1.0156617376650354
+  },
+  {
+    "lb": "envoy",
+    "vus": 200,
+    "metric": "client_ram_max",
+    "n": 3,
+    "mean": 592.4388020833334,
+    "sd": 2.632430927158967
+  },
+  {
+    "lb": "envoy",
+    "vus": 200,
+    "metric": "client_samples",
+    "n": 3,
+    "mean": 29,
+    "sd": 0.0
+  },
+  {
+    "lb": "envoy",
+    "vus": 200,
+    "metric": "envoy-lb_cpu_avg",
+    "n": 3,
+    "mean": 229.42285714285714,
+    "sd": 1.0004282246383605
+  },
+  {
+    "lb": "envoy",
+    "vus": 200,
+    "metric": "envoy-lb_cpu_max",
+    "n": 3,
+    "mean": 239.94333333333333,
+    "sd": 2.0778915595702596
+  },
+  {
+    "lb": "envoy",
+    "vus": 200,
+    "metric": "envoy-lb_ram_avg",
+    "n": 3,
+    "mean": 41.010714285714286,
+    "sd": 1.1004658104639171
+  },
+  {
+    "lb": "envoy",
+    "vus": 200,
+    "metric": "envoy-lb_ram_max",
+    "n": 3,
+    "mean": 41.75333333333334,
+    "sd": 0.9351114015631166
+  },
+  {
+    "lb": "envoy",
+    "vus": 200,
+    "metric": "envoy-lb_samples",
+    "n": 3,
+    "mean": 14,
+    "sd": 0.0
+  },
+  {
+    "lb": "envoy",
+    "vus": 200,
+    "metric": "error_events",
+    "n": 3,
+    "mean": 3.3333333333333335,
+    "sd": 2.8867513459481287
+  },
+  {
+    "lb": "envoy",
+    "vus": 200,
+    "metric": "error_rate",
+    "n": 3,
+    "mean": 2.161540178957062e-05,
+    "sd": 1.8726671008440794e-05
+  },
+  {
+    "lb": "envoy",
+    "vus": 200,
+    "metric": "haproxy-lb_cpu_avg",
+    "n": 3,
+    "mean": 0.1276190476190476,
+    "sd": 0.008521681032463464
+  },
+  {
+    "lb": "envoy",
+    "vus": 200,
+    "metric": "haproxy-lb_cpu_max",
+    "n": 3,
+    "mean": 0.16666666666666669,
+    "sd": 0.005773502691896263
+  },
+  {
+    "lb": "envoy",
+    "vus": 200,
+    "metric": "haproxy-lb_ram_avg",
+    "n": 3,
+    "mean": 101.0952380952381,
+    "sd": 0.264800014386424
+  },
+  {
+    "lb": "envoy",
+    "vus": 200,
+    "metric": "haproxy-lb_ram_max",
+    "n": 3,
+    "mean": 101.26666666666667,
+    "sd": 0.2081665999466151
+  },
+  {
+    "lb": "envoy",
+    "vus": 200,
+    "metric": "haproxy-lb_samples",
+    "n": 3,
+    "mean": 14,
+    "sd": 0.0
+  },
+  {
+    "lb": "envoy",
+    "vus": 200,
+    "metric": "http200",
+    "n": 3,
+    "mean": 154521.66666666666,
+    "sd": 2513.4359616535553
+  },
+  {
+    "lb": "envoy",
+    "vus": 200,
+    "metric": "iterations",
+    "n": 3,
+    "mean": 154525,
+    "sd": 2512.8881789685747
+  },
+  {
+    "lb": "envoy",
+    "vus": 200,
+    "metric": "max_ms",
+    "n": 3,
+    "mean": 2474.5261163333334,
+    "sd": 608.8293732463048
+  },
+  {
+    "lb": "envoy",
+    "vus": 200,
+    "metric": "median_ms",
+    "n": 3,
+    "mean": 31.91020633333333,
+    "sd": 3.029156053110598
+  },
+  {
+    "lb": "envoy",
+    "vus": 200,
+    "metric": "min_ms",
+    "n": 3,
+    "mean": 1.6294153333333334,
+    "sd": 0.0899596077488855
+  },
+  {
+    "lb": "envoy",
+    "vus": 200,
+    "metric": "nginx-lb_cpu_avg",
+    "n": 3,
+    "mean": 0.0064285714285714285,
+    "sd": 0.0007142857142857142
+  },
+  {
+    "lb": "envoy",
+    "vus": 200,
+    "metric": "nginx-lb_cpu_max",
+    "n": 3,
+    "mean": 0.023333333333333334,
+    "sd": 0.005773502691896257
+  },
+  {
+    "lb": "envoy",
+    "vus": 200,
+    "metric": "nginx-lb_ram_avg",
+    "n": 3,
+    "mean": 6.695,
+    "sd": 0.0
+  },
+  {
+    "lb": "envoy",
+    "vus": 200,
+    "metric": "nginx-lb_ram_max",
+    "n": 3,
+    "mean": 6.695,
+    "sd": 0.0
+  },
+  {
+    "lb": "envoy",
+    "vus": 200,
+    "metric": "nginx-lb_samples",
+    "n": 3,
+    "mean": 14,
+    "sd": 0.0
+  },
+  {
+    "lb": "envoy",
+    "vus": 200,
+    "metric": "non200",
+    "n": 3,
+    "mean": 3.3333333333333335,
+    "sd": 2.8867513459481287
+  },
+  {
+    "lb": "envoy",
+    "vus": 200,
+    "metric": "p90_ms",
+    "n": 3,
+    "mean": 71.96541690000006,
+    "sd": 3.344681746831805
+  },
+  {
+    "lb": "envoy",
+    "vus": 200,
+    "metric": "p95_ms",
+    "n": 3,
+    "mean": 95.7101289,
+    "sd": 5.997495136701805
+  },
+  {
+    "lb": "envoy",
+    "vus": 200,
+    "metric": "requests",
+    "n": 3,
+    "mean": 154525,
+    "sd": 2512.8881789685747
+  },
+  {
+    "lb": "envoy",
+    "vus": 200,
+    "metric": "rps",
+    "n": 3,
+    "mean": 5143.793831516541,
+    "sd": 84.27587966685243
+  },
+  {
+    "lb": "envoy",
+    "vus": 200,
+    "metric": "seconds",
+    "n": 3,
+    "mean": 30,
+    "sd": 0.0
+  },
+  {
+    "lb": "envoy",
+    "vus": 200,
+    "metric": "windows_cpu_avg",
+    "n": 3,
+    "mean": 77.64085489911028,
+    "sd": 0.6764686410327311
+  },
+  {
+    "lb": "envoy",
+    "vus": 200,
+    "metric": "windows_cpu_max",
+    "n": 3,
+    "mean": 83.20994993328841,
+    "sd": 2.4767934467253396
+  },
+  {
+    "lb": "envoy",
+    "vus": 200,
+    "metric": "windows_ram_avg",
+    "n": 3,
+    "mean": 20519.134300595237,
+    "sd": 51.044614886056856
+  },
+  {
+    "lb": "envoy",
+    "vus": 200,
+    "metric": "windows_ram_max",
+    "n": 3,
+    "mean": 20584.44140625,
+    "sd": 20.25372091887242
+  },
+  {
+    "lb": "envoy",
+    "vus": 200,
+    "metric": "windows_samples",
+    "n": 3,
+    "mean": 14,
+    "sd": 0.0
+  }
+]

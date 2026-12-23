@@ -1,0 +1,4 @@
+services:
+  envoy:
+    volumes:
+      - ./benchmark/envoy-diagnostic.yaml:/etc/envoy/envoy.yaml:ro

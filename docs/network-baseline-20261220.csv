@@ -1,0 +1,8 @@
+﻿file,direction,streams,reverse,seconds,received_bps
+iperf3-ubuntu-to-windows-p4.json,Ubuntu → Windows,4,0,30.006371,803527908.923075
+iperf3-ubuntu-to-windows.json,Ubuntu → Windows,1,0,30.002793,594032904.603248
+iperf3-windows-to-ubuntu-p2-direct.json,Windows → Ubuntu,2,0,30.014793,1257671.042408988
+iperf3-windows-to-ubuntu-p4-direct.json,Windows → Ubuntu,4,0,30.011824,2445713.3961601267
+iperf3-windows-to-ubuntu-p4-retest01.json,Windows → Ubuntu,4,1,30.001076,107475185.22335665
+iperf3-windows-to-ubuntu-p4.json,Windows → Ubuntu,4,1,30.001171,4473749.641305667
+iperf3-windows-to-ubuntu.json,Windows → Ubuntu,1,1,30.001251,455901833.693535

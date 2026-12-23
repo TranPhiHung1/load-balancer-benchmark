@@ -1,0 +1,13 @@
+lb,phase,requests,b1,b2,unique,missing,duplicates,invalid_id,bad_payload,bad_checksum,http_errors,transport_errors,valid,cross_valid
+nginx,write,1000,750,250,1000,0,0,0,0,0,0,0,1000,0
+nginx,read,1000,750,250,1000,0,0,0,0,0,0,0,1000,302
+nginx,backend-1,1000,1000,0,1000,0,0,0,0,0,0,0,1000,250
+nginx,backend-2,1000,0,1000,1000,0,0,0,0,0,0,0,1000,750
+haproxy,write,1000,751,249,1000,0,0,0,0,0,0,0,1000,0
+haproxy,read,1000,750,250,1000,0,0,0,0,0,0,0,1000,359
+haproxy,backend-1,1000,1000,0,1000,0,0,0,0,0,0,0,1000,249
+haproxy,backend-2,1000,0,1000,1000,0,0,0,0,0,0,0,1000,751
+envoy,write,1000,750,250,1000,0,0,0,0,0,0,0,1000,0
+envoy,read,1000,749,251,1000,0,0,0,0,0,0,0,1000,377
+envoy,backend-1,1000,1000,0,1000,0,0,0,0,0,0,0,1000,250
+envoy,backend-2,1000,0,1000,1000,0,0,0,0,0,0,0,1000,750

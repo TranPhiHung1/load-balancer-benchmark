@@ -1,0 +1,2 @@
+# Preserve the verified Envoy snapshot on Windows checkouts.
+/envoy/envoy.yaml text eol=lf

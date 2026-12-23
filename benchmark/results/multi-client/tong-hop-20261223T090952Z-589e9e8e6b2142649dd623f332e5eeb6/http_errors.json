@@ -1,0 +1,156 @@
+[
+  {
+    "stage": "A",
+    "run_id": "20261223T083705Z-18288d13a24a4d7c80add1b2ef30d499",
+    "id": "018-envoy-50vu-r3",
+    "client": "windows",
+    "timestamp": "2026-12-23T08:53:38.083Z",
+    "status": 503,
+    "error_code": 1503,
+    "duration_ms": 14.664,
+    "body": "upstream connect error or disconnect/reset before headers. reset reason: connection termination"
+  },
+  {
+    "stage": "A",
+    "run_id": "20261223T083705Z-18288d13a24a4d7c80add1b2ef30d499",
+    "id": "018-envoy-50vu-r3",
+    "client": "ubuntu",
+    "timestamp": "2026-12-23T08:53:38.485Z",
+    "status": 503,
+    "error_code": 1503,
+    "duration_ms": 7.639443,
+    "body": "upstream connect error or disconnect/reset before headers. reset reason: connection termination"
+  },
+  {
+    "stage": "B",
+    "run_id": "20261223T085747Z-3ad4659e63d646cca72c3e78971c4d63",
+    "id": "006-envoy-100vu-r2",
+    "client": "windows",
+    "timestamp": "2026-12-23T09:02:55.991Z",
+    "status": 503,
+    "error_code": 1503,
+    "duration_ms": 5.4187,
+    "body": "upstream connect error or disconnect/reset before headers. reset reason: connection termination"
+  },
+  {
+    "stage": "B",
+    "run_id": "20261223T085747Z-3ad4659e63d646cca72c3e78971c4d63",
+    "id": "006-envoy-100vu-r2",
+    "client": "windows",
+    "timestamp": "2026-12-23T09:02:56.024Z",
+    "status": 503,
+    "error_code": 1503,
+    "duration_ms": 18.4037,
+    "body": "upstream connect error or disconnect/reset before headers. reset reason: connection termination"
+  },
+  {
+    "stage": "B",
+    "run_id": "20261223T085747Z-3ad4659e63d646cca72c3e78971c4d63",
+    "id": "008-envoy-100vu-r3",
+    "client": "windows",
+    "timestamp": "2026-12-23T09:05:12.364Z",
+    "status": 503,
+    "error_code": 1503,
+    "duration_ms": 1.7917,
+    "body": "upstream connect error or disconnect/reset before headers. reset reason: connection termination"
+  },
+  {
+    "stage": "B",
+    "run_id": "20261223T085747Z-3ad4659e63d646cca72c3e78971c4d63",
+    "id": "008-envoy-100vu-r3",
+    "client": "ubuntu",
+    "timestamp": "2026-12-23T09:05:12.354Z",
+    "status": 503,
+    "error_code": 1503,
+    "duration_ms": 3.915164,
+    "body": "upstream connect error or disconnect/reset before headers. reset reason: connection termination"
+  },
+  {
+    "stage": "C",
+    "run_id": "20261223T090952Z-589e9e8e6b2142649dd623f332e5eeb6",
+    "id": "003-envoy-200vu-r1",
+    "client": "ubuntu",
+    "timestamp": "2026-12-23T09:12:09.491Z",
+    "status": 503,
+    "error_code": 1503,
+    "duration_ms": 47.744802,
+    "body": "upstream connect error or disconnect/reset before headers. reset reason: connection termination"
+  },
+  {
+    "stage": "C",
+    "run_id": "20261223T090952Z-589e9e8e6b2142649dd623f332e5eeb6",
+    "id": "003-envoy-200vu-r1",
+    "client": "ubuntu",
+    "timestamp": "2026-12-23T09:12:09.492Z",
+    "status": 503,
+    "error_code": 1503,
+    "duration_ms": 20.698087,
+    "body": "upstream connect error or disconnect/reset before headers. reset reason: connection termination"
+  },
+  {
+    "stage": "C",
+    "run_id": "20261223T090952Z-589e9e8e6b2142649dd623f332e5eeb6",
+    "id": "005-envoy-200vu-r2",
+    "client": "windows",
+    "timestamp": "2026-12-23T09:14:03.770Z",
+    "status": 503,
+    "error_code": 1503,
+    "duration_ms": 45.1632,
+    "body": "upstream connect error or disconnect/reset before headers. reset reason: connection termination"
+  },
+  {
+    "stage": "C",
+    "run_id": "20261223T090952Z-589e9e8e6b2142649dd623f332e5eeb6",
+    "id": "005-envoy-200vu-r2",
+    "client": "ubuntu",
+    "timestamp": "2026-12-23T09:14:03.455Z",
+    "status": 503,
+    "error_code": 1503,
+    "duration_ms": 18.275907,
+    "body": "upstream connect error or disconnect/reset before headers. reset reason: connection termination"
+  },
+  {
+    "stage": "C",
+    "run_id": "20261223T090952Z-589e9e8e6b2142649dd623f332e5eeb6",
+    "id": "005-envoy-200vu-r2",
+    "client": "ubuntu",
+    "timestamp": "2026-12-23T09:14:03.760Z",
+    "status": 503,
+    "error_code": 1503,
+    "duration_ms": 32.587955,
+    "body": "upstream connect error or disconnect/reset before headers. reset reason: connection termination"
+  },
+  {
+    "stage": "C",
+    "run_id": "20261223T090952Z-589e9e8e6b2142649dd623f332e5eeb6",
+    "id": "005-envoy-200vu-r2",
+    "client": "ubuntu",
+    "timestamp": "2026-12-23T09:14:03.760Z",
+    "status": 503,
+    "error_code": 1503,
+    "duration_ms": 2.880012,
+    "body": "upstream connect error or disconnect/reset before headers. reset reason: connection termination"
+  },
+  {
+    "stage": "C",
+    "run_id": "20261223T090952Z-589e9e8e6b2142649dd623f332e5eeb6",
+    "id": "007-envoy-200vu-r3",
+    "client": "windows",
+    "timestamp": "2026-12-23T09:15:57.646Z",
+    "status": 503,
+    "error_code": 1503,
+    "duration_ms": 26.7081,
+    "body": "upstream connect error or disconnect/reset before headers. reset reason: connection termination"
+  },
+  {
+    "stage": "C",
+    "run_id": "20261223T090952Z-589e9e8e6b2142649dd623f332e5eeb6",
+    "id": "007-envoy-200vu-r3",
+    "client": "ubuntu",
+    "timestamp": "2026-12-23T09:15:57.637Z",
+    "status": 503,
+    "error_code": 1503,
+    "duration_ms": 40.983077,
+    "body": "upstream connect error or disconnect/reset before headers. reset reason: connection termination"
+  }
+]

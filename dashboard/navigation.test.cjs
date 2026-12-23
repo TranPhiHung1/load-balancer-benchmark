@@ -19,7 +19,7 @@ test('Project pages preserve dashboard controls and support direct links and his
   const source = await script.text();
 
   const routeStarts = [...html.matchAll(/<div id="page-[^"]+" class="site-page" data-route="([^"]+)"( hidden)?>/g)];
-  const routes = ['#/', '#/demo', '#/benchmark', '#/team', '#/theory'];
+  const routes = ['#/', '#/demo', '#/benchmark', '#/team', '#/theory', '#/archive'];
   assert.deepEqual(routeStarts.map(match => match[1]), routes);
   const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]);
   assert.equal(new Set(ids).size, ids.length);

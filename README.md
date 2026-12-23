@@ -4,6 +4,55 @@
 
 Hệ thống sử dụng **Docker Desktop và Docker Compose** để chạy **Nginx, HAProxy, Envoy** và hai backend **Node.js/Express**. **Grafana k6** tạo tải, còn Dashboard Node.js trình bày kết quả. Backend mô phỏng phản hồi API và nhận diện máy chủ xử lý. Kết quả phản ánh điều kiện của lab Windows, cấu hình và tải đã đo. Hệ thống production có thể cho kết quả khác.
 
+## Bản bàn giao ngày 23/12/2026
+
+Xem [tổng hợp kỹ thuật và bảng số liệu](TONG_HOP_KY_THUAT_BAO_CAO.md), [tiến độ](TIEN_DO_DO_AN.md) và [ảnh cùng kịch bản bảo vệ](docs/dashboard-23-12/README.md). Mục kết quả tháng 11 bên dưới là số liệu lịch sử của bộ 15 lượt. Hai ma trận REST tháng 12 có 36 lượt mỗi bộ. Thí nghiệm WRR dùng bộ dữ liệu riêng.
+
+### Mở kết quả từ bản clone
+
+Dùng Node.js 20+ và npm. Từ thư mục gốc chạy `npm.cmd --prefix dashboard start`, mở [Kết quả](http://127.0.0.1:5173/#/archive?view=multi&vus=200). Nếu đã đặt DASHBOARD_PORT thì dùng cổng tương ứng. Trang này không cần SSH, Docker hay k6. Dashboard có gọi kiểm tra trạng thái các dịch vụ cục bộ, nên khi chưa bật Docker phần trực tiếp có thể báo Offline.
+
+GET /api/archive cần đúng 5 tệp sau. Sao chép nguyên cấu trúc nếu bàn giao ngoại tuyến.
+
+- [Ma trận](benchmark/results/multi-client/tong-hop-20261223T090952Z-589e9e8e6b2142649dd623f332e5eeb6/) gồm `single_runs.json`, `multi_runs.json`.
+- [WRR](benchmark/results/wrr-integrity/20261223T101705Z-39250d5252a545aebd382e4b0be3ef52/) gồm `comparison.json`, `summary.json`, `test.jsonl`. Tệp cuối chứa đối chứng lưu cục bộ và Redis.
+
+Kiểm tra sau khi bật Dashboard bằng `$a = Invoke-RestMethod http://127.0.0.1:5173/api/archive` rồi `$a.single.Count; $a.multi.Count; $a.wrr.comparison.Count`. Kỳ vọng 36, 36, 3. Không cần phục hồi dashboard/results để xem trang này. Log thô, volume Redis, video cục bộ và bộ RUN Dashboard tháng 11 không đi cùng bản clone. Các script đối chiếu sâu cần kho minh chứng đầy đủ.
+
+### Cụm WRR riêng trên máy mới
+
+Thực hiện sau bước **Chuẩn bị và khởi động lab** bên dưới. Tệp gốc là `docker-compose.yml`. Compose WRR là dự án độc lập, dùng lại hai image vừa build và cấu hình LB, không ghép hai tệp thành một stack. Mặc định WRR chỉ lắng nghe trên 127.0.0.1. Để dùng Ubuntu, khai báo hai biến trong PowerShell trước khi tạo cụm. Đặt IP LAN của Windows và tài khoản SSH dạng user@host hoặc bí danh trong cấu hình OpenSSH. Không nhập mật khẩu hoặc khóa vào các biến này.
+
+~~~powershell
+$env:LB_WINDOWS_IP = Read-Host 'IPv4 LAN Windows'
+$env:LB_SSH_HOST = Read-Host 'SSH Ubuntu (user@host hoặc alias)'
+~~~
+
+Có thể lưu hai dòng gán giá trị riêng trong tệp cục bộ `.env.lab.ps1` tại gốc (Git bỏ qua) rồi nạp bằng `. .\.env.lab.ps1` ở mỗi phiên PowerShell. Chỉ nạp tệp do chính mình tạo. Cấu hình này dùng chung cho REST Matrix, Multi-Client, chẩn đoán Envoy và WRR. Chỉ mở các cổng lab cho máy thử nghiệm. Nếu chỉ dùng loopback, bỏ qua hai biến và chạy khối dưới.
+
+~~~powershell
+$env:BASE1=docker inspect -f '{{.Config.Image}}' backend-1
+$env:BASE2=docker inspect -f '{{.Config.Image}}' backend-2
+$env:WRR_TOKEN=[guid]::NewGuid().ToString('N')
+$file = 'compose.wrr.yaml'
+docker compose -f $file config --quiet
+docker compose -f $file up -d --build
+docker compose -f $file ps
+docker exec wrr-integrity-redis-1 redis-cli ping
+~~~
+
+Giữ các biến trong cùng phiên PowerShell để dùng Compose. Không in config đã nội suy, ghi token vào Git hoặc dùng token lab trên mạng công cộng. Redis chỉ có cổng 6379 nội bộ, volume mới rỗng. Khởi động dịch vụ không tự khôi phục 3.000 bản ghi. Bảng lịch sử vẫn đọc được từ JSON.
+
+| Dịch vụ | Cổng |
+|---|---|
+| Dashboard trên loopback | 5173 |
+| Backend REST gốc và WRR | 3001, 3002 và 13001, 13002 |
+| Nginx, HAProxy, Envoy theo thứ tự | REST 8080–8082, HTTP/2 TLS 8440–8442, gRPC TLS 9440–9442 |
+| REST WRR riêng | 18080–18082 |
+| Backend gRPC | 50051 nội bộ Docker |
+
+Chỉ khi tái tạo phiên đo hai máy mới cần Windows với Python 3.10+, Git, OpenSSH client, curl, Ubuntu VMware bridged với SSH, Python 3, curl, đồng bộ giờ và k6 cùng phiên bản trên hai hệ điều hành. SSH dùng tài khoản cá nhân và khóa riêng ngoài Git. Thiết lập LB_WINDOWS_IP và LB_SSH_HOST như trên. Xem [REST](benchmark/REST_MATRIX.md), [Multi](benchmark/MULTI_CLIENT.md), [WRR](benchmark/WRR_DATA_INTEGRITY.md). Không chạy lệnh sinh tải để mở báo cáo.
+
 ## Kiến trúc hệ thống
 
 Client hoặc k6 chọn một proxy cho mỗi lượt. Ba proxy hoạt động độc lập, mỗi proxy có thể chuyển yêu cầu tới cả hai backend.
@@ -59,6 +108,7 @@ Bảng dùng cổng công bố trên máy chạy lab. Dịch vụ gRPC trên m�
 | Lý thuyết | 15 bài có ví dụ, sơ đồ, cấu hình và liên kết trực tiếp theo chủ đề |
 | Demo hệ thống | Phân phối yêu cầu qua bốn thuật toán và tab Health Check & Failover |
 | Benchmark | Chọn RUN/workload, xem bảng, biểu đồ, xếp hạng, đối chiếu từng cặp proxy và xuất CSV |
+| Kết quả | Dữ liệu đã lưu của Single-Client, Multi-Client và WRR Data Integrity |
 | Nhóm thực hiện | Thông tin nhóm và giảng viên hướng dẫn |
 
 Giao diện hỗ trợ **VI/EN**, **Light/Dark** và bố cục đáp ứng. Dashboard đọc CPU/RAM của container proxy từ mẫu Docker Engine và chỉ so sánh khi mẫu tương thích. RUN đủ điều kiện có thể chuyển vào Trash và khôi phục. RUN chính thức và các RUN lịch sử được bảo vệ. Dashboard lắng nghe trên `127.0.0.1` và được dùng cục bộ.
@@ -77,7 +127,7 @@ RUN chính thức gồm **3 proxy × 5 workload**, chạy tuần tự với **10
 
 k6 ghi tổng số request hoặc lượt gọi, **throughput** mỗi giây, **độ trễ trung bình**, **P95** và **tỷ lệ lỗi** theo quy tắc của workload. Docker Engine lấy mẫu CPU và RAM của **container proxy**, hiển thị trung bình và đỉnh mẫu khi có dữ liệu phù hợp. CPU dùng thang 100% mỗi lõi. Kết quả chịu ảnh hưởng của tài nguyên máy, tải nền, phiên bản container và số lần lặp. Các ví dụ trong Lý thuyết minh họa cơ chế, còn bảng dưới đây là kết quả đo đã lưu.
 
-## Kết quả thực nghiệm
+## Kết quả thực nghiệm tháng 11/2026
 
 RUN chính thức `web-full-2026-11-15T14-13-23-595Z-106fae93` ghi nhận **15/15 lượt PASS**. Kết quả REST API trích từ dữ liệu k6 của RUN này, làm tròn ba chữ số thập phân.
 
@@ -110,11 +160,11 @@ Backend cài dependency khi build image. Dashboard chỉ dùng module tích hợ
 ### Mở Dashboard và kiểm tra API
 
 ```powershell
-$env:DASHBOARD_PORT = '5174'
+$env:DASHBOARD_PORT = '5173'
 npm.cmd start --prefix dashboard
 ```
 
-Mở [http://127.0.0.1:5174](http://127.0.0.1:5174) trên máy đang chạy Dashboard. Trong một cửa sổ PowerShell khác, kiểm tra ba API và đọc trường `port` để nhận diện backend trả lời.
+Mở [http://127.0.0.1:5173](http://127.0.0.1:5173) trên máy đang chạy Dashboard. Trong một cửa sổ PowerShell khác, kiểm tra ba API và đọc trường `port` để nhận diện backend trả lời.
 
 ```powershell
 Invoke-RestMethod http://127.0.0.1:8080/api
@@ -123,6 +173,8 @@ Invoke-RestMethod http://127.0.0.1:8082/api
 ```
 
 Chạy bộ kiểm thử Dashboard từ thư mục gốc với `npm.cmd test --prefix dashboard`. Các bài kiểm thử runner sử dụng fixture thay cho k6 thật.
+
+Hai bài trong `dashboard/benchmark-policy.test.cjs` kiểm tra trực tiếp RUN riêng `dashboard/results/web-full-2026-11-15T14-13-23-595Z-106fae93`. Cần phục hồi đúng thư mục này từ bản sao lưu nội bộ để chạy đủ bộ. Khi chỉ có bản clone công khai, dùng `node --test dashboard/navigation.test.cjs dashboard/comparison.test.cjs` và kiểm tra API lưu trữ như hướng dẫn ở đầu trang. Các kiểm thử tích hợp chẩn đoán Envoy cần biến lab, chứng chỉ cục bộ, Docker và kết nối SSH như trong [hướng dẫn](benchmark/ENVOY_DIAGNOSTIC.md).
 
 ### Dừng an toàn
 
@@ -133,7 +185,7 @@ docker compose stop
 docker compose ps -a
 ```
 
-Lần sau dùng `docker compose up -d`, đặt lại `DASHBOARD_PORT=5174` trong PowerShell và khởi động Dashboard.
+Lần sau dùng `docker compose up -d`, đặt lại `DASHBOARD_PORT=5173` trong PowerShell và khởi động Dashboard.
 
 ## Tài liệu dự án
 
